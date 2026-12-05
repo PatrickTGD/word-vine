@@ -1,0 +1,148 @@
+/* Word Vine: a garden at dusk. The stage is a fixed 1280x720 box that scales to
+   the window, so the game looks the same at every size and in every screenshot. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1a12; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2ead8;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage {
+  width: 1280px; height: 720px; flex: none;
+  background: linear-gradient(180deg, #12261a 0%, #0f2418 70%, #0c1a12 100%);
+  border-radius: 8px; overflow: hidden;
+  transform-origin: center center;
+  display: flex; flex-direction: column;
+}
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- top bar ---- */
+#topbar {
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px 28px 10px;
+}
+.brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #b8e986; }
+.top-stats { margin-left: auto; display: flex; gap: 22px; font-size: 19px; color: #a8b89a; }
+.top-stats b { color: #f2ead8; font-size: 22px; }
+#timerbar { flex-basis: 100%; height: 8px; background: #1b3a28; border-radius: 4px; overflow: hidden; }
+#timerfill { height: 100%; width: 100%; background: #7bc96f; border-radius: 4px; }
+#timerfill.low { background: #e5534b; }
+
+main { flex: 1; position: relative; padding: 6px 28px 20px; }
+.screen { height: 100%; }
+.screen[hidden] { display: none; }
+
+/* ---- buttons ---- */
+button { font: inherit; cursor: pointer; color: #f2ead8; }
+.btn {
+  background: #1b3a28; border: 2px solid #2c5238; border-radius: 10px;
+  padding: 10px 18px; font-size: 17px; font-weight: 600;
+}
+.btn:hover { background: #254a33; border-color: #7bc96f; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.big-btn {
+  background: #4a9e4f; border: none; border-radius: 12px;
+  padding: 16px 34px; font-size: 24px; font-weight: 800; color: #0c1a12;
+}
+.big-btn:hover { background: #7bc96f; }
+.chip-btn {
+  background: #f2c94c; border: none; border-radius: 8px; color: #12261a;
+  padding: 4px 14px; font-size: 20px; font-weight: 800;
+}
+
+/* ---- how-to-play screen ---- */
+#screen-howto { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#screen-howto h1 { font-size: 64px; margin: 6px 0 0; letter-spacing: 4px; color: #b8e986; }
+.tagline { font-size: 24px; margin: 4px 0 14px; color: #f2ead8; }
+.twist {
+  background: #1b3a28; border: 2px solid #2c5238; border-radius: 14px;
+  padding: 12px 26px; max-width: 880px;
+}
+.twist h2 { margin: 0 0 6px; font-size: 22px; color: #f2c94c; letter-spacing: 1px; }
+.twist p { margin: 4px 0; font-size: 20px; line-height: 1.45; }
+.twist b { color: #b8e986; }
+.example { font-size: 22px; font-weight: 700; color: #f2c94c; letter-spacing: 1px; }
+.rules {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;
+  max-width: 880px; margin: 16px 0; text-align: left;
+}
+.rule { display: flex; gap: 10px; font-size: 18px; line-height: 1.35; }
+.rule b { color: #7bc96f; white-space: nowrap; }
+.rule span { color: #d8e2c8; }
+#screen-howto .big-btn { margin-top: 6px; }
+.controls { font-size: 15px; color: #a8b89a; margin-top: 14px; }
+
+/* ---- play screen ---- */
+#screen-howto[hidden] { display: none; }
+#screen-play { display: flex; gap: 26px; }
+#screen-play[hidden] { display: none; }
+#screen-over[hidden] { display: none; }
+#vine-panel {
+  position: relative; width: 300px; flex: none;
+  background: #1b3a28; border: 2px solid #2c5238; border-radius: 14px;
+  overflow: hidden;
+}
+#vine-stem {
+  position: absolute; left: 50%; top: 24px; bottom: 44px; width: 6px;
+  margin-left: -3px; background: #4a9e4f; border-radius: 3px;
+}
+#vine-leaves { position: absolute; inset: 16px 10px 48px; }
+.leaf {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  background: #2c5238; border: 2px solid #7bc96f; border-radius: 20px;
+  padding: 5px 16px; font-size: 21px; font-weight: 800; letter-spacing: 2px;
+  color: #f2ead8; white-space: nowrap;
+}
+.leaf.newest { background: #4a9e4f; border-color: #b8e986; color: #0c1a12; }
+.leaf .leaf-len { font-size: 13px; font-weight: 600; color: #b8e986; margin-left: 6px; }
+.leaf.newest .leaf-len { color: #0c1a12; }
+#vine-base { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 34px; }
+#vine-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 18px; color: #a8b89a; padding: 0 18px; line-height: 1.5;
+}
+
+#play-panel { flex: 1; display: flex; flex-direction: column; }
+#target { font-size: 30px; font-weight: 700; margin: 10px 0 4px; }
+#target b { color: #f2c94c; font-size: 34px; }
+#target .target-letter {
+  display: inline-block; background: #f2c94c; color: #12261a; border-radius: 10px;
+  padding: 2px 16px; font-size: 36px; font-weight: 800; margin: 0 4px;
+}
+#input-row { display: flex; gap: 12px; margin: 12px 0; }
+#word-input {
+  flex: 1; background: #0f2418; border: 3px solid #2c5238; border-radius: 12px;
+  color: #f2ead8; font-size: 34px; font-weight: 700; letter-spacing: 3px;
+  padding: 10px 18px; text-transform: lowercase; outline: none;
+}
+#word-input:focus { border-color: #7bc96f; }
+#grow-btn { background: #4a9e4f; border-color: #4a9e4f; color: #0c1a12; font-size: 22px; padding: 10px 26px; }
+#grow-btn:hover { background: #7bc96f; }
+#feedback { font-size: 21px; line-height: 1.4; min-height: 58px; color: #d8e2c8; }
+#feedback.good { color: #b8e986; }
+#feedback.wrong { color: #ff9d97; }
+#hint-line { font-size: 20px; margin: 2px 0 10px; }
+.muted { color: #a8b89a; font-size: 16px; }
+#action-row { display: flex; gap: 12px; margin-top: 4px; }
+#chain-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chain-chip {
+  background: #1b3a28; border: 2px solid #2c5238; border-radius: 18px;
+  padding: 5px 14px; font-size: 18px; font-weight: 700; letter-spacing: 1px;
+}
+.chain-chip:last-child { border-color: #f2c94c; color: #f2c94c; }
+
+/* ---- pause overlay ---- */
+#screen-paused { text-align: center; padding-top: 150px; }
+#screen-paused h2 { font-size: 52px; margin: 0 0 10px; color: #b8e986; }
+#screen-paused p { font-size: 22px; color: #d8e2c8; }
+
+/* ---- round end ---- */
+#screen-over { display: flex; flex-direction: column; align-items: center; text-align: center; }
+#screen-over h2 { font-size: 52px; margin: 8px 0 0; color: #b8e986; }
+.final-score { font-size: 30px; margin: 6px 0; }
+.final-score b { color: #f2c94c; font-size: 40px; }
+.final-line { font-size: 21px; color: #d8e2c8; margin: 4px 0; }
+.final-line b { color: #f2ead8; }
+#final-chain { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 12px 0 16px; }
+#final-chain .chain-chip { font-size: 22px; padding: 8px 18px; }
+#screen-over .controls { margin-top: 16px; }

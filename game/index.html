@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Vine — grow a chain of words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="brand">🌱 WORD VINE</div>
+    <div class="top-stats">
+      <span class="stat">Score <b id="score">0</b></span>
+      <span class="stat">Best <b id="best">0</b></span>
+      <span class="stat">Time <b id="time">90</b>s</span>
+    </div>
+    <div id="timerbar"><div id="timerfill"></div></div>
+  </header>
+
+  <main>
+    <!-- How to play: the first screen the player sees, and the cover screenshot. -->
+    <section id="screen-howto" class="screen">
+      <h1>🌱 WORD VINE</h1>
+      <p class="tagline">Grow a chain of words — each one longer than the last.</p>
+      <div class="twist">
+        <h2>The twist</h2>
+        <p>Every word you grow must <b>start with the last letter</b> of the word
+        before it, and be <b>exactly one letter longer</b>. Your vine climbs
+        3 → 4 → 5 → 6 letters, and keeps climbing while the clock runs.</p>
+        <p class="example">sun → nest → start → target → …</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>1 · Grow</b><span>Type a word and press Enter (or click Grow).</span></div>
+        <div class="rule"><b>2 · Climb</b><span>Each good word scores its length × 10, plus a streak bonus.</span></div>
+        <div class="rule"><b>3 · Stuck?</b><span>Hint (H) shows a word that fits, for 15 points. Prune (P) cuts the last word off, twice a round.</span></div>
+        <div class="rule"><b>4 · Wrong word?</b><span>It costs 3 seconds — the chain stays. 90 seconds a round.</span></div>
+      </div>
+      <button id="start-btn" class="big-btn">▶ Start growing</button>
+      <p class="controls">Keyboard: type letters, Enter to grow, H hint, P prune, Esc pause · Mouse: click the buttons, or click a hint to fill it in</p>
+    </section>
+
+    <!-- Play: the vine on the left, the word box in the middle. -->
+    <section id="screen-play" class="screen" hidden>
+      <div id="vine-panel">
+        <div id="vine-stem"></div>
+        <div id="vine-leaves"></div>
+        <div id="vine-base">🪴</div>
+      </div>
+      <div id="play-panel">
+        <div id="target">Next word: any <b>3</b> letters</div>
+        <div id="input-row">
+          <input id="word-input" type="text" maxlength="10" autocomplete="off"
+                 autocapitalize="off" spellcheck="false" placeholder="type a word…" aria-label="Your word">
+          <button id="grow-btn" class="btn">Grow 🌱</button>
+        </div>
+        <div id="feedback" role="status" aria-live="polite">Type any 3-letter word to plant the vine.</div>
+        <div id="hint-line" hidden>Hint: <button id="hint-word" class="chip-btn"></button> <span class="muted">(click it to fill it in)</span></div>
+        <div id="action-row">
+          <button id="hint-btn" class="btn">💡 Hint (−15 pts)</button>
+          <button id="prune-btn" class="btn">✂️ Prune (<span id="prunes-left">2</span> left)</button>
+          <button id="help-btn" class="btn">? How to play</button>
+        </div>
+        <div id="chain-strip"></div>
+      </div>
+    </section>
+
+    <!-- Pause overlay. -->
+    <section id="screen-paused" class="screen overlay" hidden>
+      <h2>Paused</h2>
+      <p>Your vine is waiting. Press <b>Esc</b> or click below to keep growing.</p>
+      <button id="resume-btn" class="big-btn">▶ Keep growing</button>
+    </section>
+
+    <!-- Round end: the full chain, the score, and a new round. -->
+    <section id="screen-over" class="screen" hidden>
+      <h2>🌻 Round over!</h2>
+      <p class="final-score">Score <b id="final-score">0</b></p>
+      <p class="final-line" id="final-line"></p>
+      <div id="final-chain"></div>
+      <p class="final-line">Best score: <b id="final-best">0</b></p>
+      <button id="again-btn" class="big-btn">↻ Grow a new vine</button>
+      <p class="controls">Tip: long words score more — a 7-letter word is worth 70 points before the streak bonus.</p>
+    </section>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
