@@ -21,9 +21,9 @@ body {
   display: flex; align-items: center; gap: 24px;
   padding: 14px 28px 10px;
 }
-.brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #b8e986; }
-.top-stats { margin-left: auto; display: flex; gap: 22px; font-size: 19px; color: #a8b89a; }
-.top-stats b { color: #f2ead8; font-size: 22px; }
+.brand { font-size: 28px; font-weight: 800; letter-spacing: 2px; color: #b8e986; }
+.top-stats { margin-left: auto; display: flex; gap: 26px; font-size: 20px; color: #a8b89a; }
+.top-stats b { color: #f2c94c; font-size: 30px; font-weight: 800; }
 #timerbar { flex-basis: 100%; height: 8px; background: #1b3a28; border-radius: 4px; overflow: hidden; }
 #timerfill { height: 100%; width: 100%; background: #7bc96f; border-radius: 4px; }
 #timerfill.low { background: #e5534b; }
@@ -52,25 +52,25 @@ button { font: inherit; cursor: pointer; color: #f2ead8; }
 
 /* ---- how-to-play screen ---- */
 #screen-howto { display: flex; flex-direction: column; align-items: center; text-align: center; }
-#screen-howto h1 { font-size: 64px; margin: 6px 0 0; letter-spacing: 4px; color: #b8e986; }
-.tagline { font-size: 24px; margin: 4px 0 14px; color: #f2ead8; }
+#screen-howto h1 { font-size: 58px; margin: 2px 0 0; letter-spacing: 4px; color: #b8e986; }
+.tagline { font-size: 24px; margin: 2px 0 10px; color: #f2ead8; }
 .twist {
   background: #1b3a28; border: 2px solid #2c5238; border-radius: 14px;
   padding: 12px 26px; max-width: 880px;
 }
 .twist h2 { margin: 0 0 6px; font-size: 22px; color: #f2c94c; letter-spacing: 1px; }
-.twist p { margin: 4px 0; font-size: 20px; line-height: 1.45; }
+.twist p { margin: 4px 0; font-size: 21px; line-height: 1.5; }
 .twist b { color: #b8e986; }
-.example { font-size: 22px; font-weight: 700; color: #f2c94c; letter-spacing: 1px; }
+.example { font-size: 24px; font-weight: 700; color: #f2c94c; letter-spacing: 1px; }
 .rules {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px;
-  max-width: 880px; margin: 16px 0; text-align: left;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px;
+  max-width: 880px; margin: 10px 0; text-align: left;
 }
-.rule { display: flex; gap: 10px; font-size: 18px; line-height: 1.35; }
+.rule { display: flex; gap: 10px; font-size: 19px; line-height: 1.4; }
 .rule b { color: #7bc96f; white-space: nowrap; }
 .rule span { color: #d8e2c8; }
-#screen-howto .big-btn { margin-top: 6px; }
-.controls { font-size: 15px; color: #a8b89a; margin-top: 14px; }
+#screen-howto .big-btn { margin-top: 4px; }
+.controls { font-size: 15px; color: #a8b89a; margin-top: 8px; }
 
 /* ---- play screen ---- */
 #screen-howto[hidden] { display: none; }
@@ -83,18 +83,18 @@ button { font: inherit; cursor: pointer; color: #f2ead8; }
   overflow: hidden;
 }
 #vine-stem {
-  position: absolute; left: 50%; top: 24px; bottom: 44px; width: 6px;
-  margin-left: -3px; background: #4a9e4f; border-radius: 3px;
+  position: absolute; left: 50%; top: 24px; bottom: 44px; width: 8px;
+  margin-left: -4px; background: linear-gradient(180deg, #7bc96f, #4a9e4f); border-radius: 4px;
 }
 #vine-leaves { position: absolute; inset: 16px 10px 48px; }
 .leaf {
   position: absolute; left: 50%; transform: translateX(-50%);
-  background: #2c5238; border: 2px solid #7bc96f; border-radius: 20px;
-  padding: 5px 16px; font-size: 21px; font-weight: 800; letter-spacing: 2px;
+  background: #2c5238; border: 3px solid #7bc96f; border-radius: 22px;
+  padding: 7px 18px; font-size: 24px; font-weight: 800; letter-spacing: 2px;
   color: #f2ead8; white-space: nowrap;
 }
-.leaf.newest { background: #4a9e4f; border-color: #b8e986; color: #0c1a12; }
-.leaf .leaf-len { font-size: 13px; font-weight: 600; color: #b8e986; margin-left: 6px; }
+.leaf.newest { background: #4a9e4f; border-color: #f2c94c; color: #0c1a12; box-shadow: 0 0 14px rgba(242, 201, 76, 0.45); }
+.leaf .leaf-len { font-size: 14px; font-weight: 700; color: #b8e986; margin-left: 6px; }
 .leaf.newest .leaf-len { color: #0c1a12; }
 #vine-base { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 34px; }
 #vine-empty {
@@ -103,22 +103,22 @@ button { font: inherit; cursor: pointer; color: #f2ead8; }
 }
 
 #play-panel { flex: 1; display: flex; flex-direction: column; }
-#target { font-size: 30px; font-weight: 700; margin: 10px 0 4px; }
-#target b { color: #f2c94c; font-size: 34px; }
+#target { font-size: 32px; font-weight: 700; margin: 10px 0 4px; }
+#target b { color: #f2c94c; font-size: 36px; }
 #target .target-letter {
   display: inline-block; background: #f2c94c; color: #12261a; border-radius: 10px;
-  padding: 2px 16px; font-size: 36px; font-weight: 800; margin: 0 4px;
+  padding: 4px 18px; font-size: 42px; font-weight: 800; margin: 0 4px;
 }
 #input-row { display: flex; gap: 12px; margin: 12px 0; }
 #word-input {
   flex: 1; background: #0f2418; border: 3px solid #2c5238; border-radius: 12px;
-  color: #f2ead8; font-size: 34px; font-weight: 700; letter-spacing: 3px;
+  color: #f2ead8; font-size: 38px; font-weight: 800; letter-spacing: 4px;
   padding: 10px 18px; text-transform: lowercase; outline: none;
 }
 #word-input:focus { border-color: #7bc96f; }
 #grow-btn { background: #4a9e4f; border-color: #4a9e4f; color: #0c1a12; font-size: 22px; padding: 10px 26px; }
 #grow-btn:hover { background: #7bc96f; }
-#feedback { font-size: 21px; line-height: 1.4; min-height: 58px; color: #d8e2c8; }
+#feedback { font-size: 22px; line-height: 1.4; min-height: 60px; color: #d8e2c8; }
 #feedback.good { color: #b8e986; }
 #feedback.wrong { color: #ff9d97; }
 #hint-line { font-size: 20px; margin: 2px 0 10px; }
@@ -126,8 +126,8 @@ button { font: inherit; cursor: pointer; color: #f2ead8; }
 #action-row { display: flex; gap: 12px; margin-top: 4px; }
 #chain-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .chain-chip {
-  background: #1b3a28; border: 2px solid #2c5238; border-radius: 18px;
-  padding: 5px 14px; font-size: 18px; font-weight: 700; letter-spacing: 1px;
+  background: #1b3a28; border: 2px solid #2c5238; border-radius: 20px;
+  padding: 7px 16px; font-size: 20px; font-weight: 800; letter-spacing: 1px;
 }
 .chain-chip:last-child { border-color: #f2c94c; color: #f2c94c; }
 
@@ -144,5 +144,5 @@ button { font: inherit; cursor: pointer; color: #f2ead8; }
 .final-line { font-size: 21px; color: #d8e2c8; margin: 4px 0; }
 .final-line b { color: #f2ead8; }
 #final-chain { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 12px 0 16px; }
-#final-chain .chain-chip { font-size: 22px; padding: 8px 18px; }
+#final-chain .chain-chip { font-size: 24px; padding: 9px 20px; }
 #screen-over .controls { margin-top: 16px; }

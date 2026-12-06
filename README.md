@@ -26,6 +26,12 @@ the round — it costs 3 seconds.
 - When the clock runs out, the round ends and shows your whole chain, your
   longest word, and your best score. Press Enter to grow a new vine.
 
+## The word list
+
+4,027 common words, typed by hand and grouped by length. Every starting
+letter is covered at every length, so no chain ever strands on a dead end:
+any word you grow always has a word that can follow it.
+
 ## Controls
 
 - Keyboard: type letters, **Enter** to grow, **H** hint, **P** prune,
